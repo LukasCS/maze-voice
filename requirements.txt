@@ -1,0 +1,7 @@
+# Python packages for the tools, tests and the voice node (tested versions)
+pocketsphinx==5.1.1
+pytest==9.2.0
+# only for the Vosk engine (not run yet: the model download was not possible in the build workspace)
+vosk==0.3.45
+# only for live microphone input in the ROS 2 voice node (not run yet)
+sounddevice
