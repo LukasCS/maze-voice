@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+tools/shots/node_modules/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
