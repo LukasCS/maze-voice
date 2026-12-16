@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze Voice: recorded run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Maze Voice</h1>
+    <nav><a href="index.html">Live demo</a><a href="replay.html" aria-current="page">Recorded run</a></nav>
+  </header>
+  <main>
+    <div class="banner" id="banner">Loading the recording…</div>
+    <canvas id="scene" width="1280" height="800" aria-label="Replay of the recorded run"></canvas>
+    <div class="controls">
+      <button class="primary" id="play">Play</button>
+      <input type="range" id="seek" min="0" value="0" aria-label="Position in the recording">
+      <span class="note" id="clock"></span>
+      <label class="note"><input type="checkbox" id="sound" checked> play the spoken commands</label>
+    </div>
+    <p class="note" id="details"></p>
+  </main>
+  <footer>Source: <a href="https://github.com/LukasCS/maze-voice">github.com/LukasCS/maze-voice</a></footer>
+  <script src="sim.js"></script>
+  <script src="draw.js"></script>
+  <script src="runs/run.js"></script>
+  <script src="replay.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "maze-voice-shots",
+  "private": true,
+  "description": "Renders shots/ by running site/draw.js in Node with a canvas library (no browser).",
+  "scripts": { "shots": "node render_shots.js" },
+  "dependencies": { "@napi-rs/canvas": "1.2.1" }
+}
