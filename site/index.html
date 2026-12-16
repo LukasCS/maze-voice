@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze Voice: steer a maze robot by voice</title>
+  <meta name="description" content="Type or say commands to drive a simulated robot through a maze. Runs in the browser, no server.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Maze Voice</h1>
+    <nav><a href="index.html" aria-current="page">Live demo</a><a href="replay.html">Recorded run</a></nav>
+  </header>
+  <main>
+    <canvas id="scene" width="1280" height="800" aria-label="Maze with the robot, its path and the list of heard commands"></canvas>
+    <form id="command-form" class="controls">
+      <input id="command" autocomplete="off" placeholder="Type a command: forward two, turn left, back, stop, go home" aria-label="Command">
+      <button class="primary" type="submit">Send</button>
+      <button type="button" id="mic">Speak commands</button>
+      <button type="button" id="reset">Restart</button>
+    </form>
+    <p class="controls">
+      <button type="button" data-say="forward two">forward two</button>
+      <button type="button" data-say="turn left">turn left</button>
+      <button type="button" data-say="turn right">turn right</button>
+      <button type="button" data-say="back one">back one</button>
+      <button type="button" data-say="stop">stop</button>
+      <button type="button" data-say="go home">go home</button>
+    </p>
+    <p class="note" id="mic-note"></p>
+    <p class="note">This page runs entirely in your browser. The robot is a 2D simulation that uses the same command
+      parser and controller as the ROS 2 nodes in the repository (checked by a test that runs both).
+      Voice input uses your browser's Web Speech API; the offline recognizer (PocketSphinx) runs in the Python and ROS 2 version.
+      The Gazebo run has not been done yet.</p>
+  </main>
+  <footer>Source: <a href="https://github.com/LukasCS/maze-voice">github.com/LukasCS/maze-voice</a></footer>
+  <script src="sim.js"></script>
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
