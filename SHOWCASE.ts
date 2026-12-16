@@ -1,0 +1,26 @@
+  {
+    slug: 'maze-voice',
+    row: 62,
+    skill: 'Robotics (ROS)',
+    name: 'Maze Voice',
+    tagline: 'Steer a maze robot by voice: a ROS 2 package with offline speech-to-text, plus a browser version.',
+    summary: [
+      'Say "forward two", "turn right" or "go home" and the robot drives through the maze. Speech is turned into text offline by PocketSphinx, limited to the phrases the robot understands, and a small controller turns each command into wheel speeds, stops before walls and plans the way home.',
+      'The ROS 2 nodes and the Gazebo world are written but have not been run yet, because ROS 2 could not be installed where this was built. The same Python core drives a 2D simulator that has been run, and the browser page runs a JavaScript copy of it that a test keeps identical.',
+    ],
+    kinds: ['robotics'],
+    stack: ['ROS 2 Jazzy', 'Gazebo Harmonic', 'Python', 'PocketSphinx', 'JavaScript'],
+    live: { url: 'https://lukascs.github.io/maze-voice/', label: 'Drive it in the browser', embed: true },
+    checks: [
+      '57 automated tests: parser, controller, browser-and-Python parity, world and package files, speech, and a replay of the recorded log.',
+      'Offline speech: 128 of 156 synthesized commands right (82.1%), 75 of 78 for the US English voice, median 30.4 ms per phrase.',
+      'Recorded run of the 2D simulator on 2026-12-16: 19 of 19 spoken commands right, goal reached, 0 wall bumps. Not run yet: ROS 2 nodes, Gazebo, Vosk, a real microphone.',
+    ],
+    shots: [
+      { file: 'maze-voice-1', alt: 'The maze at the start, with the robot on the START cell and an empty list of heard commands.' },
+      { file: 'maze-voice-2', alt: 'After six typed commands the robot has driven part of the route; its path is drawn in blue.' },
+      { file: 'maze-voice-3', alt: 'The command forward five runs into a wall and the robot stops in front of it.' },
+      { file: 'maze-voice-4', alt: 'The recorded run halfway, with the transcribed commands listed and the recording label.' },
+      { file: 'maze-voice-5', alt: 'The recorded run at the end: the robot on the GOAL cell.' },
+    ],
+  },
