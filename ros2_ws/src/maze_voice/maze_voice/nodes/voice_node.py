@@ -4,6 +4,9 @@ Parameters
   engine      "pocketsphinx" (default) or "vosk"
   vosk_model  folder of vosk-model-small-en-us-0.15 when engine is vosk
   wav_files   list of 16 kHz mono WAV paths to play instead of the microphone
+  wav_inbox   folder to watch instead of the microphone: every new *.wav dropped in it is
+              transcribed once, in name order (write to a temporary name, then rename, so a
+              half-written file is never read)
   threshold   RMS level that counts as speech (default 500)
 
 The microphone is read with the `sounddevice` package. An utterance starts when
@@ -11,6 +14,7 @@ the level goes over the threshold and ends after 0.6 s of quiet.
 """
 import array
 import math
+import os
 import queue
 
 import rclpy
@@ -33,13 +37,18 @@ class VoiceNode(Node):
         engine = self.declare_parameter("engine", "pocketsphinx").value
         vosk_model = self.declare_parameter("vosk_model", "").value
         self.wav_files = list(self.declare_parameter("wav_files", [""]).value)
+        self.wav_inbox = self.declare_parameter("wav_inbox", "").value
         self.threshold = float(self.declare_parameter("threshold", 500.0).value)
         self.recognizer = make_recognizer(engine, vosk_model or None)
         self.pub = self.create_publisher(String, "voice_text", 10)
         self.get_logger().info(f"speech engine: {self.recognizer.name}")
         self.audio = queue.Queue()
         self.stream = None
-        if any(self.wav_files):
+        if self.wav_inbox:
+            self.seen = set()
+            self.get_logger().info(f"listening to WAV files dropped in {self.wav_inbox}")
+            self.create_timer(0.1, self.check_inbox)
+        elif any(self.wav_files):
             self.create_timer(3.0, self.play_next_wav)
         else:
             import sounddevice
@@ -63,6 +72,18 @@ class VoiceNode(Node):
         path = files[0]
         self.wav_files.remove(path)
         self.publish_text(self.recognizer.transcribe_pcm(read_wav(path)))
+
+    def check_inbox(self):
+        try:
+            names = sorted(n for n in os.listdir(self.wav_inbox) if n.endswith(".wav") and n not in self.seen)
+        except FileNotFoundError:
+            return
+        for name in names:
+            self.seen.add(name)
+            text = self.recognizer.transcribe_pcm(read_wav(os.path.join(self.wav_inbox, name)))
+            self.get_logger().info(f"{name}: {text!r}")
+            # published even when empty, so a listener knows this file was heard as nothing
+            self.pub.publish(String(data=text))
 
     def drain_microphone(self):
         while not self.audio.empty():
