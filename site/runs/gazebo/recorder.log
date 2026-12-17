@@ -1,0 +1,21 @@
+[INFO] [1797545335.083493894] [maze_voice_speaker]: said 'forward two' at 0.55 s
+[INFO] [1797545340.078180446] [maze_voice_speaker]: said 'turn right' at 5.55 s
+[INFO] [1797545343.842625132] [maze_voice_speaker]: said 'forward two' at 9.3 s
+[INFO] [1797545348.850667006] [maze_voice_speaker]: said 'turn right' at 14.3 s
+[INFO] [1797545351.518304625] [maze_voice_speaker]: said 'forward two' at 16.95 s
+[INFO] [1797545356.646254513] [maze_voice_speaker]: said 'turn left' at 22.05 s
+[INFO] [1797545359.157236270] [maze_voice_speaker]: said 'forward two' at 24.55 s
+[INFO] [1797545364.168767426] [maze_voice_speaker]: said 'turn left' at 29.55 s
+[INFO] [1797545366.830758171] [maze_voice_speaker]: said 'forward two' at 32.2 s
+[INFO] [1797545371.893157919] [maze_voice_speaker]: said 'turn right' at 37.25 s
+[INFO] [1797545374.352582808] [maze_voice_speaker]: said 'forward two' at 39.7 s
+[INFO] [1797545379.412102012] [maze_voice_speaker]: said 'turn left' at 44.75 s
+[INFO] [1797545382.169956486] [maze_voice_speaker]: said 'forward two' at 47.5 s
+[INFO] [1797545387.180036470] [maze_voice_speaker]: said 'turn left' at 52.5 s
+[INFO] [1797545389.832266536] [maze_voice_speaker]: said 'forward six' at 55.15 s
+[INFO] [1797545401.650436168] [maze_voice_speaker]: said 'turn right' at 66.9 s
+[INFO] [1797545404.317567965] [maze_voice_speaker]: said 'forward two' at 69.55 s
+[INFO] [1797545409.428173809] [maze_voice_speaker]: said 'turn right' at 74.65 s
+[INFO] [1797545411.995326673] [maze_voice_speaker]: said 'forward six' at 77.2 s
+[INFO] [1797545423.688155733] [maze_voice_speaker]: finished: goal reached
+RESULT goal reached: 19/19 heard right, goal reached, 88.85 simulated s
