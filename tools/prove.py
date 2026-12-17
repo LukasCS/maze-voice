@@ -8,6 +8,8 @@
    browser copy (Node), with simulated time and wall bumps.
 3. Recorded run: re-checks site/runs/run.json (does not record a new one;
    run tools/record_run.py for that).
+4. Recorded Gazebo run: re-checks site/runs/gazebo_run.json (does not record a new one;
+   run tools/gazebo_run.py for that, which needs Docker).
 """
 import json
 import os
@@ -80,6 +82,14 @@ def main():
     print(f"recorded run ({rec['recorded_at']}): {r['correct_transcripts']}/{r['utterances']} transcripts right, "
           f"goal {r['reached_goal']}, {r['seconds']} simulated s, {r['bumps']} bumps, "
           f"{len(rec['trajectory'])} logged ticks, median recognition {ms[len(ms) // 2]} ms")
+    g = json.load(open(os.path.join(ROOT, "site", "runs", "gazebo_run.json"), encoding="utf-8"))
+    r, v = g["result"], g["tool_versions"]
+    maze = Maze()
+    end = g["trajectory"][-1]
+    print(f"recorded Gazebo run ({g['recorded_at']}, gz-sim {v['gz_sim']}, ROS 2 {v['ros_distro']}): "
+          f"{r['correct_transcripts']}/{r['utterances']} phrases heard as said, "
+          f"end cell {maze.cell_of(end['x'], end['y'])} (goal {maze.goal}), {r['seconds']} simulated s, "
+          f"{len(g['trajectory'])} logged poses, closest lidar distance {r['closest_wall_m']} m")
     print(f"prove.py took {time.perf_counter() - t0:.1f} s")
 
 

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """One command that shows the project works. Prints each check; exit 0 means all passed.
 
-    python3 tools/see_it_run.py
+    python3 tools/see_it_run.py            the checks below, using the recorded Gazebo run in site/runs/
+    python3 tools/see_it_run.py --gazebo   also record a new Gazebo run first (tools/gazebo_run.py, Docker)
 
-Needs: Python 3 with pocketsphinx and pytest (requirements.txt), espeak-ng, ffmpeg and Node.
-It does not need ROS 2 or Gazebo, and it does not check them (see README "Not run yet").
+Needs: Python 3 with pocketsphinx and pytest (requirements.txt), espeak-ng, ffmpeg and Node. ROS 2 and
+Gazebo are not needed here: --gazebo runs them in the official ROS Docker image.
 """
+import argparse
 import functools
 import http.server
 import json
@@ -104,7 +106,7 @@ def ros_compile():
 @check("browser JavaScript has no syntax errors (node --check)")
 def js_syntax():
     files = ["site/sim.js", "site/draw.js", "site/app.js", "site/replay.js", "site/runs/run.js",
-             "tools/shots/render_shots.js"]
+             "site/runs/gazebo_run.js", "tools/shots/render_shots.js", "tools/shots/browser_shots.js"]
     for f in files:
         r = sh(["node", "--check", f])
         assert r.returncode == 0, f + ": " + r.stderr[-200:]
@@ -130,6 +132,15 @@ def recording():
     return f"{r['correct_transcripts']}/{r['utterances']} transcripts right, recorded {run['recorded_at']}"
 
 
+@check("recorded Gazebo run log: ROS 2 Jazzy + Gazebo Harmonic, goal reached, labelled as a recording")
+def gazebo_recording():
+    run = json.load(open(os.path.join(ROOT, "site", "runs", "gazebo_run.json"), encoding="utf-8"))
+    r, v = run["result"], run["tool_versions"]
+    assert r["reached_goal"] and run["banner"].startswith("Recording of a real run on ") and "Gazebo" in run["banner"]
+    return (f"{r['correct_transcripts']}/{r['utterances']} phrases heard right, goal in {r['seconds']} simulated s, "
+            f"gz-sim {v['gz_sim']}, recorded {run['recorded_at']}")
+
+
 @check("site/ served by a plain static server: every page and file loads")
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -141,14 +152,14 @@ def serve():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_address[1]}/"
     try:
-        paths = ["", "index.html", "replay.html", "style.css", "sim.js", "draw.js", "app.js", "replay.js",
-                 "runs/run.js", "runs/utt01.wav"]
+        paths = ["", "index.html", "replay.html", "gazebo.html", "style.css", "sim.js", "draw.js", "app.js",
+                 "replay.js", "runs/run.js", "runs/utt01.wav", "runs/gazebo_run.js", "runs/gazebo/g01.wav"]
         for p in paths:
             with urllib.request.urlopen(base + p, timeout=10) as resp:
                 assert resp.status == 200, p
                 body = resp.read()
             if p == "index.html":
-                assert b'src="sim.js"' in body and b"Gazebo run has not been done yet" in body
+                assert b'src="sim.js"' in body and b'href="gazebo.html"' in body
         return f"{len(paths)} URLs returned 200"
     finally:
         srv.shutdown()
@@ -165,8 +176,20 @@ def shots():
         assert (w, h) == (1280, 800), (f, w, h)
 
 
+@check("new Gazebo run recorded (tools/gazebo_run.py: ROS 2 Jazzy + Gazebo Harmonic in Docker)")
+def gazebo_new():
+    r = sh([sys.executable, "tools/gazebo_run.py"], timeout=3600)
+    lines = [ln for ln in r.stdout.splitlines() if "phrases heard" in ln]
+    assert r.returncode == 0, r.stdout[-1500:]
+    return lines[-1] if lines else ""
+
+
 def main():
-    for fn in (tools, tests, world, ros_compile, js_syntax, js_route, recording, serve, shots):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gazebo", action="store_true", help="record a new Gazebo run first (Docker, a few minutes)")
+    if ap.parse_args().gazebo:
+        gazebo_new()
+    for fn in (tools, tests, world, ros_compile, js_syntax, js_route, recording, gazebo_recording, serve, shots):
         fn()
     passed = sum(ok for ok, _, _ in results)
     print(f"\n{passed}/{len(results)} checks passed")
