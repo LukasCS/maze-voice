@@ -1,4 +1,4 @@
-// Renders the five PNGs in shots/ at 1280x800 by running the page's own code
+// Renders shots 1 to 3 in shots/ at 1280x800 by running the page's own code
 // (site/sim.js and site/draw.js) in Node with @napi-rs/canvas. No browser is used,
 // so the HTML text box and buttons under the canvas are not in these pictures.
 "use strict";
@@ -56,17 +56,5 @@ save("2-live-typed-commands.png", Object.assign(
   live(["forward two", "turn right", "forward two", "turn right", "forward two", "left"]), { subtitle: liveSub }));
 save("3-live-wall-ahead.png", Object.assign(live(["forward five"]), { subtitle: liveSub }));
 
-const RUN = JSON.parse(fs.readFileSync(path.join(ROOT, "site", "runs", "run.json"), "utf8"));
-function replayAt(frac) {
-  const traj = RUN.trajectory, i = Math.min(traj.length - 1, Math.round(frac * (traj.length - 1))), p = traj[i];
-  const said = RUN.utterances.filter(u => u.t <= p.t);
-  const heard = said.map((u, k) => ({ text: u.heard, cmd: u.command || "not understood", ok: !!u.command, current: k === said.length - 1 }));
-  return {
-    maze: new MV.Maze(RUN.maze_text, RUN.cell), pose: [p.x, p.y, p.th], rays: p.rays,
-    trail: traj.slice(0, i + 1).filter((_, k) => k % 3 === 0).map(q => [q.x, q.y]), heard,
-    subtitle: "Recorded run, played back from its log.", banner: RUN.short_banner,
-    status: i === traj.length - 1 ? (RUN.result.reached_goal ? "Goal reached." : "Run ended.") : "Driving: " + heard[heard.length - 1].cmd,
-  };
-}
-save("4-recorded-run-midway.png", replayAt(0.5));
-save("5-recorded-run-goal.png", replayAt(1));
+// Shots 4 and 5 (the recorded Gazebo run on site/gazebo.html) are taken in a real browser by
+// tools/shots/browser_shots.js, so they also show the page's text and controls.

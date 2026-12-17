@@ -10,7 +10,7 @@
 <body>
   <header>
     <h1>Maze Voice</h1>
-    <nav><a href="index.html" aria-current="page">Live demo</a><a href="replay.html">Recorded run</a></nav>
+    <nav><a href="index.html" aria-current="page">Live demo</a><a href="replay.html">Recorded 2D run</a><a href="gazebo.html">Recorded Gazebo run</a></nav>
   </header>
   <main>
     <canvas id="scene" width="1280" height="800" aria-label="Maze with the robot, its path and the list of heard commands"></canvas>
@@ -32,7 +32,7 @@
     <p class="note">This page runs entirely in your browser. The robot is a 2D simulation that uses the same command
       parser and controller as the ROS 2 nodes in the repository (checked by a test that runs both).
       Voice input uses your browser's Web Speech API; the offline recognizer (PocketSphinx) runs in the Python and ROS 2 version.
-      The Gazebo run has not been done yet.</p>
+      The same nodes have also run in Gazebo: see the <a href="gazebo.html">recorded Gazebo run</a>.</p>
   </main>
   <footer>Source: <a href="https://github.com/LukasCS/maze-voice">github.com/LukasCS/maze-voice</a></footer>
   <script src="sim.js"></script>
